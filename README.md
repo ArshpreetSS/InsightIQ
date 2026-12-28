@@ -15,7 +15,7 @@
 ![Records](https://img.shields.io/badge/Records-51%2C290-17263A)
 ![Internship](https://img.shields.io/badge/ReadyNest-Winter%202026--27-64748B)
 
-[**Analysis Notebook**](notebooks/InsightIQ_Analysis.ipynb) · [**Dataset**](https://www.kaggle.com/datasets/apoorvaappz/global-super-store-dataset) · [**GitHub Repository**](https://github.com/ArshpreetSS/InsightIQ)
+[**Live Streamlit Dashboard**](https://insightiq-gg.streamlit.app/) · [**Analysis Notebook**](notebooks/InsightIQ_Analysis.ipynb) · [**Dataset**](https://www.kaggle.com/datasets/apoorvaappz/global-super-store-dataset) · [**GitHub Repository**](https://github.com/ArshpreetSS/InsightIQ)
 
 </div>
 
@@ -233,7 +233,7 @@ The included `notebooks/Global_Superstore_Cleaned.csv` is the processed dataset 
 streamlit run app.py
 ```
 
-Streamlit opens an interactive local dashboard with year, region, and category filters. The app uses the checked-in cleaned CSV; no API keys or cloud database are required. A hosted deployment URL will be added after deployment.
+Streamlit opens an interactive local dashboard with year, region, and category filters. The app uses the checked-in cleaned CSV; no API keys or cloud database are required. **Live app:** [insightiq-gg.streamlit.app](https://insightiq-gg.streamlit.app/).
 
 ## 11 — Documentation
 
@@ -259,7 +259,7 @@ Streamlit opens an interactive local dashboard with year, region, and category f
 - [x] Add dashboard screenshot and Power BI project file
 - [x] Use relative input dataset paths in the notebook
 - [x] Build the companion Streamlit web application
-- [ ] Deploy the companion web application and add a live URL
+- [x] Deploy the companion web application and add a live URL
 - [ ] Complete final internship submission
 
 ## 13 — Limitations & Responsible Data Use
