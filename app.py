@@ -1,288 +1,225 @@
-"""InsightIQ — interactive Global Superstore sales dashboard."""
+"""InsightIQ — Global Superstore dashboard inspired by the Power BI reference."""
 
 from pathlib import Path
 
 import pandas as pd
-import plotly.express as px
+import plotly.graph_objects as go
 import streamlit as st
 
 st.set_page_config(
-    page_title="InsightIQ | Business Intelligence",
-    page_icon="◈",
+    page_title="InsightIQ | Sales Analytics",
+    page_icon="📊",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="collapsed",
 )
 
-BASE_DIR = Path(__file__).resolve().parent
-DATA_FILE = BASE_DIR / "notebooks" / "Global_Superstore_Cleaned.csv"
+TEAL = "#1FB59E"
+INK = "#303C54"
+MUTED = "#7E8898"
+PAPER = "#F6F6F6"
+BASE = Path(__file__).resolve().parent
+DATA = BASE / "notebooks" / "Global_Superstore_Cleaned.csv"
 
 st.markdown(
     """
-    <style>
-    /* InsightIQ / monochrome editorial interface */
-    :root { color-scheme: dark; }
-    .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {
-        background: #000000 !important;
-        color: #f4f4f4 !important;
-    }
-    [data-testid="stHeader"] { background: rgba(0,0,0,.92) !important; }
-    [data-testid="stSidebar"], [data-testid="stSidebarContent"] {
-        background: #090909 !important;
-        border-right: 1px solid #292929;
-    }
-    .block-container { max-width: 1560px; padding-top: 2.5rem; padding-bottom: 2rem; }
-    h1, h2, h3 { letter-spacing: -.065em !important; color: #fff !important; }
-    h1 { font-size: clamp(2.7rem, 5vw, 5rem) !important; font-weight: 800 !important; line-height: 1.04 !important; }
-    h3 {font-size: 1.32rem !important; font-weight: 700 !important;}
-    [data-testid="stMetric"] {
-        background: #090909;
-        border: 1px solid #2c2c2c;
-        border-radius: 0;
-        padding: 24px 20px 26px;
-        min-height: 134px;
-    }
-    [data-testid="stMetricLabel"] {
-        color: #8e8e8e !important;
-        letter-spacing: .13em;
-        font-size: .69rem;
-        text-transform: uppercase;
-        font-weight: 700;
-    }
-    [data-testid="stMetricValue"] {
-        color: #fff !important;
-        font-size: clamp(1.45rem, 2.2vw, 2.2rem) !important;
-        letter-spacing: -.07em;
-        font-weight: 750;
-    }
-    [data-testid="stVerticalBlockBorderWrapper"] { border-color: #242424 !important; }
-    [data-testid="stPlotlyChart"] { border: 1px solid #242424; background: #070707; }
-    [data-testid="stWidgetLabel"] p {font-size: .77rem; color: #b3b3b3;}
-    [data-baseweb="select"] > div {background: #101010 !important; border-color: #303030 !important;}
-    [data-testid="stSidebar"] h3 {font-weight: 850; letter-spacing: -.045em !important;}
-    [data-testid="stSidebar"] hr, hr {border-color: #252525 !important;}
-    [data-testid="stSidebar"] a {color: #e2e2e2 !important; text-decoration-color: #555 !important;}
-    [data-testid="stDownloadButton"] button {
-        border: 1px solid #f0f0f0 !important; border-radius: 0 !important;
-        color: #000 !important; background: #f2f2f2 !important; font-weight: 700;
-    }
-    [data-testid="stDataFrame"] {border: 1px solid #272727;}
-    .brand-kicker {
-        font-size: .72rem; font-weight: 800; color: #bcbcbc;
-        letter-spacing: .19em; margin: 0 0 1.25rem;
-        text-transform: uppercase;
-    }
-    .brand-kicker span { color:#fff; }
-    .hero-subtitle {color: #989898; max-width: 740px; font-size: 1.05rem; line-height: 1.8;}
-    .editorial-line {height: 1px; background: #303030; margin: 1rem 0 2rem;}
-    .section-kicker {color:#888; font-size:.7rem; font-weight:700; letter-spacing:.18em;}
-    .footer {color:#777; font-size:.74rem; letter-spacing:.10em; padding:1.6rem 0 0; border-top:1px solid #272727;}
-    @media(max-width:700px) {
-        .block-container{padding:1rem;}
-        [data-testid="stMetric"]{min-height:112px; padding:14px;}
-    }
-    </style>
+<style>
+  .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {
+    background: #F6F6F6 !important;
+    color: #303C54 !important;
+  }
+  [data-testid="stHeader"] {background: transparent !important;}
+  .block-container {
+    max-width: 1440px;
+    padding-top: 1.25rem;
+    padding-bottom: 2rem;
+  }
+  h1, h2, h3, p, label {color: #303C54;}
+  h1 {font-size: clamp(2.4rem,3.1vw,3.3rem) !important; font-weight: 820 !important;
+      letter-spacing: -.045em !important; line-height: 1.1 !important;}
+  h3 {font-size: 1.5rem !important; font-weight: 750 !important;}
+  [data-testid="stWidgetLabel"] p {font-weight: 700; color:#303C54 !important; font-size:.96rem;}
+  [data-baseweb="select"] > div {
+    background: #FFFFFF !important; border: 1px solid #D9DFE3 !important;
+    border-radius: 3px !important; color: #19A994 !important;
+    min-height: 36px !important;
+  }
+  [data-baseweb="select"] svg {fill:#1FB59E !important;}
+  [data-baseweb="select"] span {color:#1AA994 !important;}
+  [data-testid="stMetric"] {
+    background: #FFFFFF;
+    border: 1px solid #E5E7E8;
+    border-radius: 4px;
+    min-height: 88px;
+    padding: 13px 12px 15px;
+    box-shadow: 0px 1px 2px rgba(0,0,0,.025);
+  }
+  [data-testid="stMetricLabel"] p {
+    font-size: .73rem !important; font-weight: 400 !important;
+    color: #606977 !important; letter-spacing: 0 !important;
+  }
+  [data-testid="stMetricValue"] {
+    font-size: clamp(1.15rem,1.7vw,1.6rem) !important;
+    font-weight: 750 !important; color:#1FB59E !important;
+    letter-spacing: -.035em;
+  }
+  [data-testid="stPlotlyChart"] {
+    background:#FFFFFF !important; border:1px solid #EAECED;
+    border-radius:4px; padding: 1px;
+  }
+  .app-subtitle {font-size: .95rem; font-style:italic; color:#4C566B; margin-top:-.65rem;}
+  .viz-heading {color:#303C54; font-size:1.05rem; font-weight:750;
+                padding-top: .25rem; margin-bottom:.45rem;}
+  .viz-heading-large {font-size:1.55rem; font-weight:800; margin-bottom:.35rem;}
+  .section-note {font-size: .78rem; color:#8A94A0;}
+  .footnote {font-size:.73rem; color:#84909C; padding-top:1rem;}
+  div[data-testid="stButton"] button, [data-testid="stDownloadButton"] button {
+    background:#1FB59E !important; color:#fff !important; border:0; border-radius:4px;
+  }
+  @media(max-width: 900px) {.block-container{padding:.9rem;}}
+</style>
     """,
     unsafe_allow_html=True,
 )
 
-@st.cache_data(show_spinner="Loading sales analytics…")
+@st.cache_data(show_spinner="Loading sales data…")
 def load_data(path: str) -> pd.DataFrame:
     df = pd.read_csv(path, low_memory=False)
-    required = {
-        "Order Date", "Order ID", "Customer ID", "Category",
-        "Region", "Sales", "Profit", "Quantity",
-    }
-    missing = sorted(required.difference(df.columns))
+    required = {"Order Date", "Order ID", "Customer ID", "Category", "Region", "Sales", "Profit"}
+    missing = sorted(required - set(df.columns))
     if missing:
-        raise ValueError(f"Missing required dataset columns: {', '.join(missing)}")
-
+        raise ValueError("Missing required fields: " + ", ".join(missing))
     df["Order Date"] = pd.to_datetime(df["Order Date"], errors="coerce")
     df = df.dropna(subset=["Order Date"]).copy()
-    for col in ("Sales", "Profit", "Quantity"):
+    for col in ["Sales", "Profit"]:
         df[col] = pd.to_numeric(df[col], errors="coerce").fillna(0)
     df["Year"] = df["Order Date"].dt.year
     df["Month"] = df["Order Date"].dt.to_period("M").dt.to_timestamp()
     return df
 
-if not DATA_FILE.is_file():
-    st.error("Sales dataset not found at notebooks/Global_Superstore_Cleaned.csv.")
-    st.info("Clone the full repository, including its cleaned dataset, before running the app.")
+if not DATA.exists():
+    st.error("Cleaned dataset not found: notebooks/Global_Superstore_Cleaned.csv")
     st.stop()
-
 try:
-    data = load_data(str(DATA_FILE))
+    data = load_data(str(DATA))
 except (OSError, ValueError, pd.errors.ParserError) as exc:
-    st.error(f"Unable to load the dataset: {exc}")
+    st.error(f"Unable to load data: {exc}")
     st.stop()
 
-st.sidebar.markdown("### INSIGHTIQ<span style=\"color:#777\">®</span>", unsafe_allow_html=True)
-st.sidebar.caption("ANALYTICS SYSTEM  /  001")
-st.sidebar.divider()
+st.title("INSIGHTIQ")
+st.markdown('<div class="app-subtitle">Business Intelligence &amp; Sales Analytics Platform</div>', unsafe_allow_html=True)
 
-years = sorted(data["Year"].dropna().unique().tolist())
-regions = sorted(data["Region"].dropna().astype(str).unique().tolist())
-categories = sorted(data["Category"].dropna().astype(str).unique().tolist())
+a, b, c = st.columns(3, gap="medium")
+with a:
+    category_filter = st.selectbox(
+        "Category", ["All"] + sorted(data["Category"].dropna().unique().tolist())
+    )
+with b:
+    region_filter = st.selectbox(
+        "Region", ["All"] + sorted(data["Region"].dropna().unique().tolist())
+    )
+with c:
+    year_filter = st.selectbox(
+        "Year", ["All"] + sorted(data["Year"].dropna().unique().tolist())
+    )
 
-selected_years = st.sidebar.multiselect("01 / YEAR", years, default=years)
-selected_regions = st.sidebar.multiselect("02 / REGION", regions, default=regions)
-selected_categories = st.sidebar.multiselect("03 / CATEGORY", categories, default=categories)
-
-filtered = data[
-    data["Year"].isin(selected_years)
-    & data["Region"].isin(selected_regions)
-    & data["Category"].isin(selected_categories)
-].copy()
-
-st.sidebar.divider()
-st.sidebar.caption("DATA / GLOBAL SUPERSTORE")
-st.sidebar.caption("Historical data · 2011–2014")
-st.sidebar.markdown("[Source dataset](https://www.kaggle.com/datasets/apoorvaappz/global-super-store-dataset)")
-st.sidebar.markdown("[View GitHub project](https://github.com/ArshpreetSS/InsightIQ)")
-
-st.markdown('<div class="brand-kicker">INSIGHTIQ <span>©</span> &nbsp; / &nbsp; GLOBAL RETAIL INTELLIGENCE &nbsp; / &nbsp; 2011—2014</div>', unsafe_allow_html=True)
-st.title("Clarity in every number.")
-st.markdown(
-    '<div class="hero-subtitle">An analytical perspective on revenue, profitability, '
-    'customers and regional performance. Explore the data. Find the signal.</div>',
-    unsafe_allow_html=True,
-)
-st.markdown('<div class="editorial-line"></div>', unsafe_allow_html=True)
+filtered = data.copy()
+if category_filter != "All":
+    filtered = filtered[filtered["Category"] == category_filter]
+if region_filter != "All":
+    filtered = filtered[filtered["Region"] == region_filter]
+if year_filter != "All":
+    filtered = filtered[filtered["Year"] == year_filter]
 
 if filtered.empty:
-    st.warning("No data matches the selected filters. Change your selection in the sidebar.")
+    st.warning("No sales transactions match the selected filters.")
     st.stop()
 
-total_sales = filtered["Sales"].sum()
-total_profit = filtered["Profit"].sum()
-total_orders = filtered["Order ID"].nunique()
-total_customers = filtered["Customer ID"].nunique()
-average_order_value = total_sales / total_orders if total_orders else 0.0
-profit_margin = 100 * total_profit / total_sales if total_sales else 0.0
+def short_num(value: float) -> str:
+    if abs(value) >= 1_000_000:
+        return f"{value / 1_000_000:.2f}M"
+    if abs(value) >= 10_000:
+        return f"{value / 1_000:.0f}K"
+    return f"{value:,.2f}"
 
-kpis = st.columns(5)
-with kpis[0]:
-    st.metric("TOTAL SALES", f"{total_sales:,.2f}")
-with kpis[1]:
-    st.metric("TOTAL PROFIT", f"{total_profit:,.2f}")
-with kpis[2]:
-    st.metric("TOTAL ORDERS", f"{total_orders:,}")
-with kpis[3]:
-    st.metric("CUSTOMERS", f"{total_customers:,}")
-with kpis[4]:
-    st.metric("AVG. ORDER VALUE", f"{average_order_value:,.2f}")
-
-st.caption(
-    f"{len(filtered):,} order-line records  ·  "
-    f"{profit_margin:.1f}% profit margin  ·  "
-    "Monetary values shown in dataset units (currency not verified)"
-)
-st.divider()
-
-PLOT_TEMPLATE = "plotly_dark"
-COLORS = ["#ffffff", "#b0b0b0", "#626262", "#a4a4a4", "#d4d4d4"]
-
-def style_chart(fig, *, horizontal=False):
+def chart_style(fig: go.Figure, height: int, left: int = 35) -> go.Figure:
     fig.update_layout(
-        template=PLOT_TEMPLATE,
-        paper_bgcolor="#070707",
-        plot_bgcolor="#070707",
-        font=dict(color="#d4d4d4", family="Arial"),
-        margin=dict(l=8, r=12, t=15, b=8),
-        height=370,
-        hovermode="closest" if horizontal else "x unified",
+        height=height,
+        margin=dict(t=14, b=20, l=left, r=16),
+        paper_bgcolor="#FFFFFF",
+        plot_bgcolor="#FFFFFF",
+        font=dict(color=MUTED, family="Arial", size=11),
         showlegend=False,
+        hoverlabel=dict(bgcolor="#FFFFFF", font_color=INK),
     )
-    fig.update_xaxes(showgrid=not horizontal, gridcolor="#252525", zeroline=False)
-    fig.update_yaxes(showgrid=horizontal, gridcolor="#253349", zeroline=False)
+    fig.update_xaxes(showline=False, zeroline=False, showgrid=False, ticks="")
+    fig.update_yaxes(showline=False, zeroline=False, showgrid=True,
+                     gridcolor="#F1F2F3", ticks="")
     return fig
 
-monthly = (
-    filtered.groupby("Month", as_index=False)["Sales"]
-    .sum()
-    .sort_values("Month")
-)
-category = (
-    filtered.groupby("Category", as_index=False)["Sales"]
-    .sum()
-    .sort_values("Sales", ascending=False)
-)
-region = (
-    filtered.groupby("Region", as_index=False)["Sales"]
-    .sum()
-    .sort_values("Sales", ascending=True)
-)
+main, side = st.columns([2.35, 1], gap="medium")
 
-left, right = st.columns([1.6, 1], gap="large")
-with left:
-    st.subheader("Revenue trajectory")
-    st.caption("01 / MONTHLY REVENUE · FILTER-AWARE")
-    trend = px.line(monthly, x="Month", y="Sales", markers=True)
-    trend.update_traces(
-        line=dict(color="#ffffff", width=2.5),
-        marker=dict(size=4, color="#ffffff"),
-        hovertemplate="%{x|%b %Y}<br>Sales: %{y:,.2f}<extra></extra>",
-    )
-    st.plotly_chart(style_chart(trend), use_container_width=True)
-with right:
-    st.subheader("Product categories")
-    st.caption("02 / PRODUCT MIX")
-    cat_chart = px.bar(
-        category, x="Category", y="Sales", color="Category",
-        color_discrete_sequence=COLORS,
-    )
-    cat_chart.update_traces(hovertemplate="%{x}<br>Sales: %{y:,.2f}<extra></extra>")
-    st.plotly_chart(style_chart(cat_chart), use_container_width=True)
-
-left, right = st.columns([1.6, 1], gap="large")
-with left:
-    st.subheader("Geographic footprint")
-    st.caption("03 / MARKET DISTRIBUTION")
-    region_chart = px.bar(
-        region, x="Sales", y="Region", orientation="h",
-        color_discrete_sequence=["#d8d8d8"],
-    )
-    region_chart.update_layout(height=440)
-    region_chart.update_traces(hovertemplate="%{y}<br>Sales: %{x:,.2f}<extra></extra>")
-    st.plotly_chart(style_chart(region_chart, horizontal=True), use_container_width=True)
-with right:
-    st.subheader("Profit distribution")
-    st.caption("04 / CATEGORY PROFIT")
-    profitability = (
-        filtered.groupby("Category", as_index=False)[["Sales", "Profit"]].sum()
-    )
-    profit_chart = px.bar(
-        profitability, x="Category", y="Profit",
-        color="Category", color_discrete_sequence=COLORS,
-    )
-    profit_chart.update_traces(hovertemplate="%{x}<br>Profit: %{y:,.2f}<extra></extra>")
-    st.plotly_chart(style_chart(profit_chart), use_container_width=True)
-    st.caption("Loss-making transactions are intentionally retained.")
-
-st.divider()
-st.subheader("Behind the numbers")
-with st.expander("Preview filtered transactions"):
-    display_cols = [
-        col for col in [
-            "Order Date", "Order ID", "Customer ID", "Region", "Category",
-            "Sub-Category", "Sales", "Profit", "Quantity",
-        ] if col in filtered.columns
+with main:
+    kpis = st.columns(5, gap="small")
+    values = [
+        ("Total Sales", short_num(filtered["Sales"].sum())),
+        ("Total Profit", short_num(filtered["Profit"].sum())),
+        ("Total Customers", f'{filtered["Customer ID"].nunique():,}'),
+        ("Total Orders", short_num(filtered["Order ID"].nunique())),
+        ("Average Order Value", f'{filtered["Sales"].sum() / filtered["Order ID"].nunique():,.2f}'),
     ]
-    st.dataframe(
-        filtered[display_cols].head(300),
-        use_container_width=True,
-        hide_index=True,
-    )
+    for col, (label, value) in zip(kpis, values):
+        with col:
+            st.metric(label, value)
 
-csv_export = filtered.to_csv(index=False).encode("utf-8")
-st.download_button(
-    "Download filtered records (CSV)",
-    data=csv_export,
-    file_name="InsightIQ_Filtered_Transactions.csv",
-    mime="text/csv",
-)
+    st.markdown('<div class="viz-heading viz-heading-large">Monthly Sales Trend</div>', unsafe_allow_html=True)
+    monthly = filtered.groupby("Month")["Sales"].sum().sort_index()
+    trend = go.Figure()
+    trend.add_trace(go.Scatter(
+        x=monthly.index, y=monthly.values,
+        mode="lines", line=dict(color=TEAL, width=2.4, shape="spline", smoothing=.45),
+        name="Sales", hovertemplate="%{x|%b %Y}<br>Sales: %{y:,.2f}<extra></extra>",
+    ))
+    trend.update_xaxes(tickformat="%b %Y", nticks=9)
+    trend.update_yaxes(tickformat="~s")
+    st.plotly_chart(chart_style(trend, 500, 52), use_container_width=True, config={"displayModeBar": False})
+
+with side:
+    st.markdown('<div class="viz-heading">Sales by Category</div>', unsafe_allow_html=True)
+    category_sales = filtered.groupby("Category")["Sales"].sum().sort_values(ascending=False)
+    bar = go.Figure(go.Bar(
+        x=category_sales.index, y=category_sales.values,
+        marker_color=TEAL,
+        hovertemplate="%{x}<br>Sales: %{y:,.2f}<extra></extra>",
+    ))
+    bar.update_yaxes(tickformat="~s")
+    bar.update_xaxes(tickfont=dict(size=10))
+    st.plotly_chart(chart_style(bar, 266, 45), use_container_width=True, config={"displayModeBar": False})
+
+    st.markdown('<div class="viz-heading">Sales by Region</div>', unsafe_allow_html=True)
+    region_sales = filtered.groupby("Region")["Sales"].sum().sort_values(ascending=True)
+    region_chart = go.Figure(go.Bar(
+        y=region_sales.index, x=region_sales.values, orientation="h",
+        marker_color=TEAL,
+        hovertemplate="%{y}<br>Sales: %{x:,.2f}<extra></extra>",
+    ))
+    region_chart.update_xaxes(tickformat="~s", showgrid=True, gridcolor="#F1F2F3")
+    region_chart.update_yaxes(showgrid=False, tickfont=dict(size=10))
+    st.plotly_chart(chart_style(region_chart, 311, 98), use_container_width=True, config={"displayModeBar": False})
+
+with st.expander("View filtered transaction data"):
+    st.dataframe(
+        filtered.drop(columns=["Month", "Year"], errors="ignore").head(500),
+        use_container_width=True, hide_index=True,
+    )
+    st.download_button(
+        "Download filtered records (CSV)",
+        filtered.drop(columns=["Month", "Year"], errors="ignore").to_csv(index=False).encode("utf-8"),
+        "InsightIQ_Filtered_Transactions.csv",
+        "text/csv",
+    )
 
 st.markdown(
-    '<div class="footer">INSIGHTIQ © 2026  /  READYNEST WINTER INTERNSHIP 2026–27  /  '
-    'Built with Python, Pandas, Plotly & Streamlit</div>',
+    '<div class="footnote">Global Superstore · Historical sales data (2011–2014). '
+    'Sales and profit amounts are displayed in dataset units; currency is unverified.</div>',
     unsafe_allow_html=True,
 )
