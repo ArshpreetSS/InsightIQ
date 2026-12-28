@@ -90,7 +90,7 @@ The current Power BI prototype includes:
 - **Regional comparison:** Sales across 13 geographical regions.
 - **Interactive slicers:** Category, Region, and Year.
 
-> **Dashboard asset pending upload:** Add `screenshots/Dashboard.png` to show the dashboard preview here, and `powerbi/InsightIQ_Dashboard.pbix` if redistribution and embedded-data permissions allow it.
+![InsightIQ Dashboard](screenshots/Dashboard.png)
 
 ## 05 — Data Source
 
