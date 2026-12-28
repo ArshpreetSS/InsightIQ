@@ -246,27 +246,13 @@ Streamlit opens an interactive local dashboard with year, region, and category f
 
 [Data quality report](reports/Data_Quality_Report.md) documents missing values, statistical checks, and cleaning outcomes.
 
-## 12 — Project Roadmap
 
-- [x] Identify business objectives and questions
-- [x] Select a sales dataset
-- [x] Set up Python and Jupyter
-- [x] Analyze missing values, data types, duplicates, and statistics
-- [x] Prepare a cleaned dataset
-- [x] Build a Power BI dashboard prototype
-- [x] Upload the completed reports to GitHub
-- [x] Populate `requirements.txt` and `.gitignore`
-- [x] Add dashboard screenshot and Power BI project file
-- [x] Use relative input dataset paths in the notebook
-- [x] Build the companion Streamlit web application
-- [x] Deploy the companion web application and add a live URL
-- [ ] Complete final internship submission
 
-## 13 — Limitations & Responsible Data Use
+## 12 — Limitations & Responsible Data Use
 
 This project is a **historical, descriptive analysis**, not a live sales reporting system. Data covers 2011–2014 and does not represent current retail conditions. Missing postal codes limit postal-level analysis; the original dataset provenance and redistribution conditions should be verified before republishing.
 
-## 14 — Developer
+## 13 — Developer
 
 **Arshpreet Singh Saini**  
 ReadyNest Corp · Winter Data Analytics Internship 2026–27
