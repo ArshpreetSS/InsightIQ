@@ -8,7 +8,7 @@ import streamlit as st
 
 st.set_page_config(
     page_title="InsightIQ | Business Intelligence",
-    page_icon="📊",
+    page_icon="◈",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -19,23 +19,67 @@ DATA_FILE = BASE_DIR / "notebooks" / "Global_Superstore_Cleaned.csv"
 st.markdown(
     """
     <style>
-    .stApp {background: #080c14; color: #edf4f8;}
-    [data-testid="stSidebar"] {background: #101824;}
-    h1, h2, h3 {letter-spacing: -0.045em;}
-    h1 {font-size: 3.1rem !important; font-weight: 800;}
-    [data-testid="stMetric"] {
-      background: #121d2b;
-      border: 1px solid #27394b;
-      border-radius: 12px;
-      padding: 16px 18px;
+    /* InsightIQ / monochrome editorial interface */
+    :root { color-scheme: dark; }
+    .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {
+        background: #000000 !important;
+        color: #f4f4f4 !important;
     }
-    [data-testid="stMetricLabel"] {color: #9eafc1;}
-    [data-testid="stMetricValue"] {color: #eaf9f7; font-weight: 760;}
-    div[data-testid="stPlotlyChart"] {border-radius: 12px;}
-    .subtle {color: #9aacba; font-size: .95rem;}
-    .eyebrow {color: #36d6bd; letter-spacing: .22em;
-      font-size: .78rem; font-weight: 700; margin-bottom: .3rem;}
-    .footer {color: #8597a9; font-size: .84rem; padding: 1.25rem 0;}
+    [data-testid="stHeader"] { background: rgba(0,0,0,.92) !important; }
+    [data-testid="stSidebar"], [data-testid="stSidebarContent"] {
+        background: #090909 !important;
+        border-right: 1px solid #292929;
+    }
+    .block-container { max-width: 1560px; padding-top: 2.5rem; padding-bottom: 2rem; }
+    h1, h2, h3 { letter-spacing: -.065em !important; color: #fff !important; }
+    h1 { font-size: clamp(2.7rem, 5vw, 5rem) !important; font-weight: 800 !important; line-height: 1.04 !important; }
+    h3 {font-size: 1.32rem !important; font-weight: 700 !important;}
+    [data-testid="stMetric"] {
+        background: #090909;
+        border: 1px solid #2c2c2c;
+        border-radius: 0;
+        padding: 24px 20px 26px;
+        min-height: 134px;
+    }
+    [data-testid="stMetricLabel"] {
+        color: #8e8e8e !important;
+        letter-spacing: .13em;
+        font-size: .69rem;
+        text-transform: uppercase;
+        font-weight: 700;
+    }
+    [data-testid="stMetricValue"] {
+        color: #fff !important;
+        font-size: clamp(1.45rem, 2.2vw, 2.2rem) !important;
+        letter-spacing: -.07em;
+        font-weight: 750;
+    }
+    [data-testid="stVerticalBlockBorderWrapper"] { border-color: #242424 !important; }
+    [data-testid="stPlotlyChart"] { border: 1px solid #242424; background: #070707; }
+    [data-testid="stWidgetLabel"] p {font-size: .77rem; color: #b3b3b3;}
+    [data-baseweb="select"] > div {background: #101010 !important; border-color: #303030 !important;}
+    [data-testid="stSidebar"] h3 {font-weight: 850; letter-spacing: -.045em !important;}
+    [data-testid="stSidebar"] hr, hr {border-color: #252525 !important;}
+    [data-testid="stSidebar"] a {color: #e2e2e2 !important; text-decoration-color: #555 !important;}
+    [data-testid="stDownloadButton"] button {
+        border: 1px solid #f0f0f0 !important; border-radius: 0 !important;
+        color: #000 !important; background: #f2f2f2 !important; font-weight: 700;
+    }
+    [data-testid="stDataFrame"] {border: 1px solid #272727;}
+    .brand-kicker {
+        font-size: .72rem; font-weight: 800; color: #bcbcbc;
+        letter-spacing: .19em; margin: 0 0 1.25rem;
+        text-transform: uppercase;
+    }
+    .brand-kicker span { color:#fff; }
+    .hero-subtitle {color: #989898; max-width: 740px; font-size: 1.05rem; line-height: 1.8;}
+    .editorial-line {height: 1px; background: #303030; margin: 1rem 0 2rem;}
+    .section-kicker {color:#888; font-size:.7rem; font-weight:700; letter-spacing:.18em;}
+    .footer {color:#777; font-size:.74rem; letter-spacing:.10em; padding:1.6rem 0 0; border-top:1px solid #272727;}
+    @media(max-width:700px) {
+        .block-container{padding:1rem;}
+        [data-testid="stMetric"]{min-height:112px; padding:14px;}
+    }
     </style>
     """,
     unsafe_allow_html=True,
@@ -71,17 +115,17 @@ except (OSError, ValueError, pd.errors.ParserError) as exc:
     st.error(f"Unable to load the dataset: {exc}")
     st.stop()
 
-st.sidebar.markdown("### ◈ INSIGHTIQ")
-st.sidebar.caption("BUSINESS INTELLIGENCE / 2011—2014")
+st.sidebar.markdown("### INSIGHTIQ<span style=\"color:#777\">®</span>", unsafe_allow_html=True)
+st.sidebar.caption("ANALYTICS SYSTEM  /  001")
 st.sidebar.divider()
 
 years = sorted(data["Year"].dropna().unique().tolist())
 regions = sorted(data["Region"].dropna().astype(str).unique().tolist())
 categories = sorted(data["Category"].dropna().astype(str).unique().tolist())
 
-selected_years = st.sidebar.multiselect("Year", years, default=years)
-selected_regions = st.sidebar.multiselect("Region", regions, default=regions)
-selected_categories = st.sidebar.multiselect("Category", categories, default=categories)
+selected_years = st.sidebar.multiselect("01 / YEAR", years, default=years)
+selected_regions = st.sidebar.multiselect("02 / REGION", regions, default=regions)
+selected_categories = st.sidebar.multiselect("03 / CATEGORY", categories, default=categories)
 
 filtered = data[
     data["Year"].isin(selected_years)
@@ -90,19 +134,19 @@ filtered = data[
 ].copy()
 
 st.sidebar.divider()
-st.sidebar.caption("Source: Global Superstore · Kaggle")
+st.sidebar.caption("DATA / GLOBAL SUPERSTORE")
 st.sidebar.caption("Historical data · 2011–2014")
 st.sidebar.markdown("[Source dataset](https://www.kaggle.com/datasets/apoorvaappz/global-super-store-dataset)")
 st.sidebar.markdown("[View GitHub project](https://github.com/ArshpreetSS/InsightIQ)")
 
-st.markdown('<div class="eyebrow">RETAIL ANALYTICS / INSIGHTIQ</div>', unsafe_allow_html=True)
-st.title("Sales intelligence, simplified.")
+st.markdown('<div class="brand-kicker">INSIGHTIQ <span>©</span> &nbsp; / &nbsp; GLOBAL RETAIL INTELLIGENCE &nbsp; / &nbsp; 2011—2014</div>', unsafe_allow_html=True)
+st.title("Clarity in every number.")
 st.markdown(
-    '<div class="subtle">A decision-focused view of revenue, profitability, customers, '
-    'and geographical performance.</div>',
+    '<div class="hero-subtitle">An analytical perspective on revenue, profitability, '
+    'customers and regional performance. Explore the data. Find the signal.</div>',
     unsafe_allow_html=True,
 )
-st.write("")
+st.markdown('<div class="editorial-line"></div>', unsafe_allow_html=True)
 
 if filtered.empty:
     st.warning("No data matches the selected filters. Change your selection in the sidebar.")
@@ -135,20 +179,20 @@ st.caption(
 st.divider()
 
 PLOT_TEMPLATE = "plotly_dark"
-COLORS = ["#31cbb6", "#8aa5ef", "#efba79", "#9edbd5", "#c2a4e8"]
+COLORS = ["#ffffff", "#b0b0b0", "#626262", "#a4a4a4", "#d4d4d4"]
 
 def style_chart(fig, *, horizontal=False):
     fig.update_layout(
         template=PLOT_TEMPLATE,
-        paper_bgcolor="#080c14",
-        plot_bgcolor="#0d1521",
-        font=dict(color="#d7e4ed", family="Arial"),
+        paper_bgcolor="#070707",
+        plot_bgcolor="#070707",
+        font=dict(color="#d4d4d4", family="Arial"),
         margin=dict(l=8, r=12, t=15, b=8),
         height=370,
         hovermode="closest" if horizontal else "x unified",
         showlegend=False,
     )
-    fig.update_xaxes(showgrid=not horizontal, gridcolor="#253349", zeroline=False)
+    fig.update_xaxes(showgrid=not horizontal, gridcolor="#252525", zeroline=False)
     fig.update_yaxes(showgrid=horizontal, gridcolor="#253349", zeroline=False)
     return fig
 
@@ -170,18 +214,18 @@ region = (
 
 left, right = st.columns([1.6, 1], gap="large")
 with left:
-    st.subheader("Sales over time")
-    st.caption("Monthly revenue trend · reflects active filters")
+    st.subheader("Revenue trajectory")
+    st.caption("01 / MONTHLY REVENUE · FILTER-AWARE")
     trend = px.line(monthly, x="Month", y="Sales", markers=True)
     trend.update_traces(
-        line=dict(color="#31cbb6", width=3),
-        marker=dict(size=5, color="#65e4d2"),
+        line=dict(color="#ffffff", width=2.5),
+        marker=dict(size=4, color="#ffffff"),
         hovertemplate="%{x|%b %Y}<br>Sales: %{y:,.2f}<extra></extra>",
     )
     st.plotly_chart(style_chart(trend), use_container_width=True)
 with right:
-    st.subheader("Category performance")
-    st.caption("Sales by product category")
+    st.subheader("Product categories")
+    st.caption("02 / PRODUCT MIX")
     cat_chart = px.bar(
         category, x="Category", y="Sales", color="Category",
         color_discrete_sequence=COLORS,
@@ -191,18 +235,18 @@ with right:
 
 left, right = st.columns([1.6, 1], gap="large")
 with left:
-    st.subheader("Regional performance")
-    st.caption("Sales contribution across available regions")
+    st.subheader("Geographic footprint")
+    st.caption("03 / MARKET DISTRIBUTION")
     region_chart = px.bar(
         region, x="Sales", y="Region", orientation="h",
-        color_discrete_sequence=["#31cbb6"],
+        color_discrete_sequence=["#d8d8d8"],
     )
     region_chart.update_layout(height=440)
     region_chart.update_traces(hovertemplate="%{y}<br>Sales: %{x:,.2f}<extra></extra>")
     st.plotly_chart(style_chart(region_chart, horizontal=True), use_container_width=True)
 with right:
-    st.subheader("Profitability")
-    st.caption("Sales versus profit by category")
+    st.subheader("Profit distribution")
+    st.caption("04 / CATEGORY PROFIT")
     profitability = (
         filtered.groupby("Category", as_index=False)[["Sales", "Profit"]].sum()
     )
@@ -215,7 +259,7 @@ with right:
     st.caption("Loss-making transactions are intentionally retained.")
 
 st.divider()
-st.subheader("Explore the underlying data")
+st.subheader("Behind the numbers")
 with st.expander("Preview filtered transactions"):
     display_cols = [
         col for col in [
@@ -238,7 +282,7 @@ st.download_button(
 )
 
 st.markdown(
-    '<div class="footer">INSIGHTIQ  /  ReadyNest Winter Internship 2026–27  /  '
+    '<div class="footer">INSIGHTIQ © 2026  /  READYNEST WINTER INTERNSHIP 2026–27  /  '
     'Built with Python, Pandas, Plotly & Streamlit</div>',
     unsafe_allow_html=True,
 )
