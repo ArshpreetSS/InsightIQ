@@ -147,6 +147,8 @@ The data includes orders, customers, products, sales, profit, shipping cost, dis
 | **Jupyter Notebook** | Reproducible analysis |
 | **KaggleHub** | Dataset download |
 | **Power BI** | Interactive business dashboard |
+| **Streamlit** | Interactive browser dashboard |
+| **Plotly** | Interactive visualizations |
 | **DAX** | Measures and performance indicators |
 | **VS Code** | Local development |
 | **Git / GitHub** | Version control and project documentation |
@@ -170,6 +172,9 @@ InsightIQ/
 │   └── Data_Quality_Report.md
 ├── screenshots/
 │   └── Dashboard.png
+├── .streamlit/
+│   └── config.toml
+├── app.py
 ├── .gitignore
 ├── requirements.txt
 └── README.md
@@ -222,6 +227,14 @@ df = pd.read_csv(dataset_path, encoding="cp1252", low_memory=False)
 
 The included `notebooks/Global_Superstore_Cleaned.csv` is the processed dataset for the dashboard.
 
+### Run the Streamlit dashboard
+
+```bash
+streamlit run app.py
+```
+
+Streamlit opens an interactive local dashboard with year, region, and category filters. The app uses the checked-in cleaned CSV; no API keys or cloud database are required. A hosted deployment URL will be added after deployment.
+
 ## 11 — Documentation
 
 | Resource | Purpose |
@@ -245,7 +258,8 @@ The included `notebooks/Global_Superstore_Cleaned.csv` is the processed dataset 
 - [x] Populate `requirements.txt` and `.gitignore`
 - [x] Add dashboard screenshot and Power BI project file
 - [x] Use relative input dataset paths in the notebook
-- [ ] Publish a companion live web dashboard
+- [x] Build the companion Streamlit web application
+- [ ] Deploy the companion web application and add a live URL
 - [ ] Complete final internship submission
 
 ## 13 — Limitations & Responsible Data Use
