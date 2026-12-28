@@ -163,18 +163,19 @@ InsightIQ/
 │   ├── InsightIQ_Analysis.ipynb
 │   └── Global_Superstore_Cleaned.csv
 ├── powerbi/
-│   └── .gitkeep
+│   └── InsightIQ_Dashboard.pbix
 ├── reports/
 │   ├── Project_Planning.md
-│   └── Data_Dictionary.md
+│   ├── Data_Dictionary.md
+│   └── Data_Quality_Report.md
 ├── screenshots/
-│   └── .gitkeep
+│   └── Dashboard.png
 ├── .gitignore
 ├── requirements.txt
 └── README.md
 ```
 
-*The layout above reflects the repository files currently visible on GitHub. Empty placeholders and missing deliverables will be updated as the project is finalized.*
+*The repository also contains empty `.gitkeep` placeholders in some directories.*
 
 ## 10 — Getting Started
 
@@ -197,7 +198,7 @@ On Windows PowerShell, activate the environment:
 .\.venv\Scripts\Activate.ps1
 ```
 
-Install the project dependencies after `requirements.txt` has been populated:
+Install the project dependencies:
 
 ```bash
 pip install -r requirements.txt
@@ -207,9 +208,9 @@ pip install -r requirements.txt
 
 Open [`notebooks/InsightIQ_Analysis.ipynb`](notebooks/InsightIQ_Analysis.ipynb) in VS Code or Jupyter.
 
-The notebook currently uses a local KaggleHub download path. **Replace the machine-specific CSV path with a relative path** before expecting the notebook to run on another machine.
+The notebook uses relative dataset paths for loading the original CSV. The output path remains relative to Jupyter's current working directory; if rerunning from the project root, adjust the export location accordingly.
 
-For example, from the `notebooks/` directory:
+Example dataset-loading code:
 
 ```python
 import pandas as pd
@@ -230,7 +231,7 @@ The included `notebooks/Global_Superstore_Cleaned.csv` is the processed dataset 
 | [Data dictionary](reports/Data_Dictionary.md) | Dataset fields and their meanings |
 | [Source dataset](https://www.kaggle.com/datasets/apoorvaappz/global-super-store-dataset) | Dataset provenance |
 
-> The documentation files linked above are presently placeholders on GitHub. Their completed local versions still need to be committed.
+[Data quality report](reports/Data_Quality_Report.md) documents missing values, statistical checks, and cleaning outcomes.
 
 ## 12 — Project Roadmap
 
@@ -240,10 +241,10 @@ The included `notebooks/Global_Superstore_Cleaned.csv` is the processed dataset 
 - [x] Analyze missing values, data types, duplicates, and statistics
 - [x] Prepare a cleaned dataset
 - [x] Build a Power BI dashboard prototype
-- [ ] Upload the completed reports to GitHub
-- [ ] Populate `requirements.txt` and `.gitignore`
-- [ ] Add dashboard screenshot and Power BI project file
-- [ ] Make the notebook path portable
+- [x] Upload the completed reports to GitHub
+- [x] Populate `requirements.txt` and `.gitignore`
+- [x] Add dashboard screenshot and Power BI project file
+- [x] Use relative input dataset paths in the notebook
 - [ ] Publish a companion live web dashboard
 - [ ] Complete final internship submission
 
