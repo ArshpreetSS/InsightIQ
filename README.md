@@ -159,15 +159,17 @@ The data includes orders, customers, products, sales, profit, shipping cost, dis
 InsightIQ/
 ├── data/
 │   ├── Global_Superstore2.csv
-│   ├── data.csv
+│   ├── advanced_eda/
 │   └── README.md
 ├── notebooks/
 │   ├── InsightIQ_Analysis.ipynb
+│   ├── 02_Advanced_EDA.ipynb
 │   └── Global_Superstore_Cleaned.csv
 ├── powerbi/
 │   └── InsightIQ_Dashboard.pbix
 ├── reports/
 │   ├── Project_Planning.md
+│   ├── Business_Insights.md
 │   ├── Data_Dictionary.md
 │   └── Data_Quality_Report.md
 ├── screenshots/
@@ -206,7 +208,7 @@ On Windows PowerShell, activate the environment:
 Install the project dependencies:
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 ### Run the analysis
@@ -227,11 +229,25 @@ df = pd.read_csv(dataset_path, encoding="cp1252", low_memory=False)
 
 The included `notebooks/Global_Superstore_Cleaned.csv` is the processed dataset for the dashboard.
 
+### Reproduce Phase 1 advanced EDA
+
+Open the [advanced EDA notebook](notebooks/02_Advanced_EDA.ipynb) in JupyterLab or VS Code and run all cells in order. It reads the included cleaned CSV and regenerates the [business insights report](reports/Business_Insights.md) and [ten Power BI summary tables](data/advanced_eda/). To run it from the repository root in a terminal, use the following command.
+
+```bash
+jupyter nbconvert --to notebook --execute --inplace notebooks/02_Advanced_EDA.ipynb
+```
+
+In Power BI Desktop, use **Get data → Text/CSV** to import each summary you need. The monthly and yearly files contain period totals and growth. Seasonality has one row per calendar month. Category, subcategory, region, segment and discount band each summarize the full dataset independently. Product rankings contain ten rows per ranking, and correlations contain one coefficient per measure pair.
+
+Set `Month` to Date and format `Margin`, `MoM`, `YoY` and `MeanAnnualShare` as percentages. Blank growth values indicate an unavailable comparison period. Sort `MonthName` by `MonthNumber` and `DiscountBand` by `BandOrder`. To roll up margins within one summary, divide summed profit by summed sales. Adding sales across summary files would count the same transactions multiple times.
+
 ### Run the Streamlit dashboard
 
 ```bash
-streamlit run app.py
+python -m streamlit run app.py
 ```
+
+The monthly sales chart includes a six-month forecast for the selected category and region. Selecting a year sets the forecast cutoff to the end of that year. Each projection uses the same month of the previous year, scaled by the growth between the last two 12-month totals when available. With only one year of history, it repeats the previous year's monthly sales. The KPI cards and category and region charts summarize observed transactions.
 
 Streamlit opens an interactive local dashboard with year, region, and category filters. The app uses the checked-in cleaned CSV; no API keys or cloud database are required. **Live app:** [insightiq-gg.streamlit.app](https://insightiq-gg.streamlit.app/).
 

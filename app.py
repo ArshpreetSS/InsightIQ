@@ -127,6 +127,7 @@ if category_filter != "All":
     filtered = filtered[filtered["Category"] == category_filter]
 if region_filter != "All":
     filtered = filtered[filtered["Region"] == region_filter]
+forecast_history = filtered
 if year_filter != "All":
     filtered = filtered[filtered["Year"] == year_filter]
 
@@ -181,7 +182,26 @@ with main:
     ))
     trend.update_xaxes(tickformat="%b %Y", nticks=9)
     trend.update_yaxes(tickformat="~s")
-    st.plotly_chart(chart_style(trend, 500, 52), use_container_width=True, config={"displayModeBar": False})
+    chart_style(trend, 500, 52)
+    if st.checkbox("Show six-month sales forecast", value=True):
+        cutoff = data["Month"].max() if year_filter == "All" else data.loc[data["Year"] == year_filter, "Month"].max()
+        months = pd.date_range(data["Month"].min(), cutoff, freq="MS")
+        history = forecast_history.groupby("Month")["Sales"].sum().reindex(months, fill_value=0)
+        if len(history) >= 12:
+            projection = history.iloc[-12:-6].copy()
+            method = "Uses sales from the same months one year earlier."
+            if len(history) >= 24 and history.iloc[-24:-12].sum() > 0:
+                projection *= history.iloc[-12:].sum() / history.iloc[-24:-12].sum()
+                method = "Scales last year's monthly sales by the change between the two latest 12-month sales totals."
+            projection.index = pd.date_range(cutoff + pd.offsets.MonthBegin(), periods=6, freq="MS")
+            trend.add_scatter(x=projection.index, y=projection.values, name="Forecast",
+                              mode="lines+markers", line=dict(color=INK, dash="dash"),
+                              hovertemplate="%{x|%b %Y}<br>Forecast: %{y:,.2f}<extra></extra>")
+            trend.update_layout(showlegend=True, legend=dict(orientation="h", y=1, x=0))
+            st.caption(f"Forecast from {cutoff:%B %Y}. {method}")
+        else:
+            st.caption("The forecast needs 12 months of sales history.")
+    st.plotly_chart(trend, use_container_width=True, config={"displayModeBar": False})
 
 with side:
     st.markdown('<div class="viz-heading">Sales by Category</div>', unsafe_allow_html=True)

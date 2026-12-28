@@ -1,0 +1,21 @@
+Product ID,Product Name,Lines,Sales,Profit,Margin,Rank,Ranking
+TEC-CO-10004722,Canon imageCLASS 2200 Advanced Copier,5,61599.824,25199.928,0.409090909091,1,Most profitable
+OFF-AP-10004512,"Hoover Stove, Red",7,21147.084,10345.584,0.489220357757,2,Most profitable
+TEC-PH-10004823,"Nokia Smart Phone, Full Size",11,22262.1,8121.48,0.364811944965,3,Most profitable
+OFF-BI-10003527,Fellowes PB500 Electric Punch Plastic Comb Binding Machine with Manual Bind,10,27453.384,7753.039,0.282407407407,4,Most profitable
+TEC-CO-10001449,Hewlett Packard LaserJet 3310 Copier,8,18839.686,6983.8836,0.370700636943,5,Most profitable
+FUR-CH-10002250,"Office Star Executive Leather Armchair, Black",10,15289.6353,6123.2553,0.400484065176,6,Most profitable
+TEC-PH-10004664,"Nokia Smart Phone, with Caller ID",10,30041.5482,5455.9482,0.181613416315,7,Most profitable
+OFF-AP-10002330,"Hamilton Beach Stove, Silver",7,18247.824,5452.464,0.298800777561,8,Most profitable
+TEC-PH-10000303,"Samsung Smart Phone, VoIP",6,16796.736,5356.806,0.318919461495,9,Most profitable
+FUR-CH-10002203,"SAFCO Executive Leather Armchair, Black",5,12301.2,5003.1,0.40671641791,10,Most profitable
+TEC-MA-10000418,Cubify CubeX 3D Printer Double Head Print,3,11099.963,-8879.9704,-0.8,1,Largest losses
+OFF-AP-10001623,"Hoover Stove, White",6,11728.827,-4958.163,-0.422733066145,2,Largest losses
+TEC-MA-10000822,Lexmark MX611dhe Monochrome Laser Printer,4,16829.901,-4589.973,-0.272727272727,3,Largest losses
+TEC-PH-10002991,"Apple Smart Phone, Full Size",4,7259.1561,-4574.6439,-0.630189492688,4,Largest losses
+TEC-MOT-10003050,"Motorola Smart Phone, Cordless",7,10348.758,-3998.682,-0.386392454051,5,Largest losses
+TEC-MA-10004125,Cubify CubeX 3D Printer Triple Head Print,1,7999.98,-3839.9904,-0.48,6,Largest losses
+FUR-CH-10001582,"Office Star Executive Leather Armchair, Black",5,6497.277,-3066.783,-0.472010505324,7,Largest losses
+FUR-TA-10000198,Chromcraft Bull-Nose Wood Oval Conference Tables & Bases,5,9917.64,-2876.1156,-0.29,8,Largest losses
+FUR-TA-10002885,"Lesro Computer Table, Fully Assembled",3,1199.352,-2798.488,-2.33333333333,9,Largest losses
+FUR-TA-10002172,"Hon Conference Table, Rectangular",3,3667.0095,-2619.3105,-0.714290622918,10,Largest losses

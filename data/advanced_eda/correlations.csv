@@ -1,0 +1,26 @@
+Measure,OtherMeasure,PearsonR
+Sales,Sales,1
+Sales,Profit,0.484918112619
+Sales,Quantity,0.313577180955
+Sales,Discount,-0.0867218669718
+Sales,Shipping Cost,0.768072837689
+Profit,Sales,0.484918112619
+Profit,Profit,1
+Profit,Quantity,0.10436502717
+Profit,Discount,-0.316490171827
+Profit,Shipping Cost,0.354440901533
+Quantity,Sales,0.313577180955
+Quantity,Profit,0.10436502717
+Quantity,Quantity,1
+Quantity,Discount,-0.0198746951477
+Quantity,Shipping Cost,0.272648973377
+Discount,Sales,-0.0867218669718
+Discount,Profit,-0.316490171827
+Discount,Quantity,-0.0198746951477
+Discount,Discount,1
+Discount,Shipping Cost,-0.0790555510722
+Shipping Cost,Sales,0.768072837689
+Shipping Cost,Profit,0.354440901533
+Shipping Cost,Quantity,0.272648973377
+Shipping Cost,Discount,-0.0790555510722
+Shipping Cost,Shipping Cost,1
