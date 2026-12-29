@@ -251,6 +251,8 @@ The monthly sales chart includes a six-month forecast for the selected category 
 
 Streamlit opens an interactive local dashboard with year, region, and category filters. The app uses the checked-in cleaned CSV; no API keys or cloud database are required. **Live app:** [insightiq-gg.streamlit.app](https://insightiq-gg.streamlit.app/).
 
+The dotted historical forecast repeats the calculation in consecutive six-month blocks, starting after two years of training data. Each block uses only earlier sales. The reported error divides the sum of absolute monthly errors by total observed sales in the backtest. Once twelve backtested months are available, the shaded range extends one historical error allowance above and below each future estimate, with a floor of zero. The allowance is the 90th percentile of absolute monthly backtest errors. Future coverage can vary.
+
 ## 11 — Documentation
 
 | Resource | Purpose |

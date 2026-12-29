@@ -157,6 +157,14 @@ def chart_style(fig: go.Figure, height: int, left: int = 35) -> go.Figure:
                      gridcolor="#F1F2F3", ticks="")
     return fig
 
+def project_sales(history):
+    projection = history.iloc[-12:-6].copy()
+    if len(history) >= 24 and history.iloc[-24:-12].sum() > 0:
+        projection *= history.iloc[-12:].sum() / history.iloc[-24:-12].sum()
+    projection.index = pd.date_range(history.index[-1] + pd.offsets.MonthBegin(), periods=6, freq="MS")
+    return projection
+
+
 main, side = st.columns([2.35, 1], gap="medium")
 
 with main:
@@ -188,17 +196,33 @@ with main:
         months = pd.date_range(data["Month"].min(), cutoff, freq="MS")
         history = forecast_history.groupby("Month")["Sales"].sum().reindex(months, fill_value=0)
         if len(history) >= 12:
-            projection = history.iloc[-12:-6].copy()
-            method = "Uses sales from the same months one year earlier."
-            if len(history) >= 24 and history.iloc[-24:-12].sum() > 0:
-                projection *= history.iloc[-12:].sum() / history.iloc[-24:-12].sum()
-                method = "Scales last year's monthly sales by the change between the two latest 12-month sales totals."
-            projection.index = pd.date_range(cutoff + pd.offsets.MonthBegin(), periods=6, freq="MS")
+            projection = project_sales(history)
+            blocks = [project_sales(history.iloc[:end]) for end in range(24, len(history) - 5, 6)]
+            if blocks:
+                previous = pd.concat(blocks)
+                visible = previous[previous.index.year == year_filter] if year_filter != "All" else previous
+                trend.add_scatter(x=visible.index, y=visible.values, name="Historical forecast",
+                                  mode="lines", line=dict(color="#92649D", dash="dot"))
+                actual = history.loc[previous.index]
+                errors = (previous - actual).abs()
+                if actual.sum() > 0:
+                    st.caption(f"Six-month backtests covered {len(actual)} months. "
+                               f"Total absolute error was {errors.sum() / actual.sum():.1%} of observed sales.")
+                if len(errors) >= 12:
+                    width = errors.quantile(.9)
+                    trend.add_scatter(x=projection.index, y=(projection - width).clip(lower=0),
+                                      mode="lines", line_width=0, showlegend=False, hoverinfo="skip")
+                    trend.add_scatter(x=projection.index, y=projection + width, mode="lines", line_width=0,
+                                      fill="tonexty", fillcolor="rgba(60,92,148,.16)",
+                                      name="Historical error range", hoverinfo="skip")
+            trend.add_vline(x=cutoff, line_width=1, line_dash="dot", line_color=MUTED)
             trend.add_scatter(x=projection.index, y=projection.values, name="Forecast",
                               mode="lines+markers", line=dict(color=INK, dash="dash"),
                               hovertemplate="%{x|%b %Y}<br>Forecast: %{y:,.2f}<extra></extra>")
-            trend.update_layout(showlegend=True, legend=dict(orientation="h", y=1, x=0))
-            st.caption(f"Forecast from {cutoff:%B %Y}. {method}")
+            trend.update_layout(showlegend=True, legend=dict(orientation="h", y=1.02, yanchor="bottom", x=0),
+                                margin_t=60, hovermode="x unified")
+            st.caption(f"{projection.index[0]:%b %Y}–{projection.index[-1]:%b %Y} projected sales · "
+                       f"{projection.sum():,.0f}")
         else:
             st.caption("The forecast needs 12 months of sales history.")
     st.plotly_chart(trend, use_container_width=True, config={"displayModeBar": False})
